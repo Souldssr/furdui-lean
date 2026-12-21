@@ -1,0 +1,58 @@
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+Checking Reduction.lean
+'HarmonicReduction.leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Series.lean
+'HarmonicReduction.projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Obstruction.lean
+'HarmonicReduction.not_proportional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HarmonicReduction.all_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Weights.lean
+'HarmonicReduction.harmonic_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HarmonicReduction.furdui_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Classification.lean
+'HarmonicReduction.target_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HarmonicReduction.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Small.lean
+'HarmonicReduction.full_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Convergence.lean
+'HarmonicReduction.nested_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Euler.lean
+'HarmonicReduction.euler_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LowWeights.lean
+'HarmonicReduction.euler_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Hoffman.lean
+'HarmonicReduction.not_in_single_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HarmonicReduction.furdui_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Extension.lean
+'HarmonicReduction.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HarmonicReduction.Extension.no_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Family.lean
+'HarmonicReduction.joint_independence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HarmonicReduction.joint_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+HarmonicReduction.reduction (q : ℕ) :
+  ∃ x, Sums (productTerm (q + 1)) x ∧ ↑(q + 1).factorial * x - (eVal q 1 + Z (q + 1)) ∈ lower (q + 1)
+HarmonicReduction.euler_formula (k : ℕ) : EulerFormula k
+HarmonicReduction.euler_small : EulerSmall
+HarmonicReduction.not_in_single_span (D : OddValues) (B : HoffmanInput) (q : ℕ) (hq : 3 ≤ q) :
+  ∃ x, Sums (productTerm q) x ∧ x ∉ Single
+HarmonicReduction.furdui_iff (D : OddValues) (B : HoffmanInput) (q : ℕ) (hq : 1 ≤ q) : Target q ↔ q = 1 ∨ q = 2
+HarmonicReduction.joint_independence {K V : Type} [Field K] [Field V] [Algebra K V] [CharZero V] (e : ℝ →ₐ[ℚ] V)
+  (B : HoffmanInput) (ind : LinearIndependent K (⇑e ∘ B.val)) [CharZero K] (D : OddValues)
+  (alg : AlgebraicIndependent K (⇑e ∘ D.v)) :
+  ∃ x, (∀ (i : ℕ), Sums (productTerm (i + 3)) (x i)) ∧ LinearIndependent K (family e x)
+HarmonicReduction.joint_rational (data : OddValues) (basis : HoffmanInput) :
+  ∃ x, (∀ (i : ℕ), Sums (productTerm (i + 3)) (x i)) ∧ LinearIndependent ℚ (family (AlgHom.id ℚ ℝ) x)
+replaying Family
+replaying Extension
+replaying Hoffman
+replaying LowWeights
+replaying Euler
+replaying Convergence
+replaying Small
+replaying Classification
+replaying Weights
+replaying Obstruction
+replaying Series
+replaying Reduction
+Checked 12 module(s).

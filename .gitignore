@@ -1,0 +1,21 @@
+# Lean, Lake and local proof replay output
+.lake/
+build/
+*.olean*
+*.ilean
+*.ir
+*.trace
+*.exe
+*.bin
+*.ndjson
+*.zst
+Replay.c
+mathlib-names.txt
+
+# Local environments
+.venv/
+__pycache__/
+*.pyc
+.env
+.vscode/
+.DS_Store

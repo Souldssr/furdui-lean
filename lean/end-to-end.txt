@@ -1,0 +1,196 @@
+OpenAI arithmetic tensor geometry · HoffmanBasis · local check, 2026-12-21
+Solution module  OAI.NumberTheory.Transcendence.MixedTate.HoffmanBasis
+Proof source     https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean
+Proof archive    https://math.mit.edu/~drew/leopoldt/exports/HoffmanBasis.solution.ndjson.zst
+SHA-256 (zstd)   8257933cc4453d016aa31f63b2f3fa315d661816133b6509e20cd6b8059f34e9
+SHA-256 (NDJSON) 236a8e5180c6fa38b38317886a1c978452aa1b8070dbc82e481d38b6dbb01ac6
+
+The following files were also compared with 25d68c071b4859f800ddbe07a3d51f37830104d2.
+Each pair had identical SHA-256. The export used for checking is from 0a7d702ba75d.
+8ad980bde68cb5c59312a66622d55205a772e84a29d9756d8826f55cdcd5c879  lean/ComparatorChallenges/HoffmanBasis.json
+6b7926aae5863267924f8ab942b7a37a538c4cfe85c7a902220cf6286aec5cdf  lean/ComparatorChallenges/HoffmanBasis.lean
+b4f7ac199925465e231b54377658f834ef7ba92de941a70ea786c846530183eb  lean/OAI/NumberTheory/Transcendence/MixedTate/Hoffman/Defs.lean
+196297133f5a5f394dd57c62d67af5f10243ee9efc572cb7ecb2cc58614ff169  lean/OAI/NumberTheory/Transcendence/MixedTate/HoffmanBasis.lean
+d5edba4e4b8faad9c1baeadb265716d20d03be4d1a2647dc5e35b0c0325bea7b  lean/lean-toolchain
+b0848e3682e0e50761a717d4ea92a40321db8d695a22d3790b3e8b8b13814168  lean/lake-manifest.json
+
+Archive note: <upstream> replaces the local path. The Verify.ps1 digest
+below predates the change to configurable paths. Other inputs are unchanged.
+
+[1] Checking the upstream proof terms against mathlib
+Python 3.10.9, zstandard 0.25.0, orjson 3.13.0
+New private names were qualified consistently before kernel checking.
+Recorded mathlib declarations.
+Reading {'exporter': {'name': 'lean4export', 'version': '3.1.0'}, 'format': {'version': '3.1.0'}, 'lean': {'githash': '5045d0056413266e57c625dcd7c365b10e377c52', 'version': '4.34.1'}}
+Verified uncompressed export SHA-256 236a8e5180c6fa38b38317886a1c978452aa1b8070dbc82e481d38b6dbb01ac6
+New declarations Counter({'thm': 15696, 'def': 4468, 'inductive': 485, 'opaque': 12}) expression nodes 25347644
+Needed nodes 6403957 names 868851 levels 9479
+Wrote 97367640 bytes to <upstream>\Hoffman.bin
+Loading the pinned mathlib environment
+Decoding exported declarations
+Kernel checking 20661 declarations
+Checked 500 of 20661
+Checked 1000 of 20661
+Checked 1500 of 20661
+Checked 2000 of 20661
+Checked 2500 of 20661
+Checked 3000 of 20661
+Checked 3500 of 20661
+Checked 4000 of 20661
+Checked 4500 of 20661
+Checked 5000 of 20661
+Checked 5500 of 20661
+Checked 6000 of 20661
+Checked 6500 of 20661
+Checked 7000 of 20661
+Checked 7500 of 20661
+Checked 8000 of 20661
+Checked 8500 of 20661
+Checked 9000 of 20661
+Checked 9500 of 20661
+Checked 10000 of 20661
+Checked 10500 of 20661
+Checked 11000 of 20661
+Checked 11500 of 20661
+Checked 12000 of 20661
+Checked 12500 of 20661
+Checked 13000 of 20661
+Checked 13500 of 20661
+Checked 14000 of 20661
+Checked 14500 of 20661
+Checked 15000 of 20661
+Checked 15500 of 20661
+Checked 16000 of 20661
+Checked 16500 of 20661
+Checked 17000 of 20661
+Checked 17500 of 20661
+Checked 18000 of 20661
+Checked 18500 of 20661
+Checked 19000 of 20661
+Checked 19500 of 20661
+Checked 20000 of 20661
+Checked 20500 of 20661
+Checked OAI.NumberTheory.Transcendence.MixedTate.Hoffman.hoffman_basis_rat
+Checked OAI.NumberTheory.Transcendence.MixedTate.Hoffman.hoffman_basis_alg
+Checked OAI.NumberTheory.Transcendence.MixedTate.Hoffman.algebraicIndependent_pi_oddZeta
+Wrote <upstream>\CheckedHoffman.olean
+
+[2] Local build, first 15 modules from an empty build directory
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+Checking Reduction.lean
+'HarmonicReduction.leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Series.lean
+'HarmonicReduction.projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Obstruction.lean
+'HarmonicReduction.not_proportional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HarmonicReduction.all_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Weights.lean
+'HarmonicReduction.harmonic_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HarmonicReduction.furdui_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Classification.lean
+'HarmonicReduction.target_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HarmonicReduction.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Small.lean
+'HarmonicReduction.full_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Convergence.lean
+'HarmonicReduction.nested_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Euler.lean
+'HarmonicReduction.euler_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LowWeights.lean
+'HarmonicReduction.euler_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Hoffman.lean
+'HarmonicReduction.not_in_single_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HarmonicReduction.furdui_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Extension.lean
+'HarmonicReduction.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HarmonicReduction.Extension.no_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Family.lean
+'HarmonicReduction.joint_independence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HarmonicReduction.joint_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+HarmonicReduction.reduction (q : ℕ) :
+  ∃ x, Sums (productTerm (q + 1)) x ∧ ↑(q + 1).factorial * x - (eVal q 1 + Z (q + 1)) ∈ lower (q + 1)
+HarmonicReduction.euler_formula (k : ℕ) : EulerFormula k
+HarmonicReduction.euler_small : EulerSmall
+HarmonicReduction.not_in_single_span (D : OddValues) (B : HoffmanInput) (q : ℕ) (hq : 3 ≤ q) :
+  ∃ x, Sums (productTerm q) x ∧ x ∉ Single
+HarmonicReduction.furdui_iff (D : OddValues) (B : HoffmanInput) (q : ℕ) (hq : 1 ≤ q) : Target q ↔ q = 1 ∨ q = 2
+HarmonicReduction.joint_independence {K V : Type} [Field K] [Field V] [Algebra K V] [CharZero V] (e : ℝ →ₐ[ℚ] V)
+  (B : HoffmanInput) (ind : LinearIndependent K (⇑e ∘ B.val)) [CharZero K] (D : OddValues)
+  (alg : AlgebraicIndependent K (⇑e ∘ D.v)) :
+  ∃ x, (∀ (i : ℕ), Sums (productTerm (i + 3)) (x i)) ∧ LinearIndependent K (family e x)
+HarmonicReduction.joint_rational (data : OddValues) (basis : HoffmanInput) :
+  ∃ x, (∀ (i : ℕ), Sums (productTerm (i + 3)) (x i)) ∧ LinearIndependent ℚ (family (AlgHom.id ℚ ℝ) x)
+Checking TupleSum.lean
+'HarmonicReduction.TupleSum.nested_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ZetaBridge.lean
+'HarmonicReduction.ZetaBridge.zeta_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HarmonicReduction.ZetaBridge.data' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BasisBridge.lean
+'HarmonicReduction.BasisBridge.data' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[3] Final module after proving equality of the two indexing functions by cases
+HarmonicReduction.EndToEnd.furdui (q : ℕ) (hq : 1 ≤ q) : Target q ↔ q = 1 ∨ q = 2
+HarmonicReduction.EndToEnd.outside (q : ℕ) (hq : 3 ≤ q) : ∃ x, Sums (productTerm q) x ∧ x ∉ Single
+HarmonicReduction.EndToEnd.joint_alg :
+  ∃ x, (∀ (i : ℕ), Sums (productTerm (i + 3)) (x i)) ∧ LinearIndependent (↥(algebraicClosure ℚ ℂ)) (family embed x)
+HarmonicReduction.EndToEnd.joint_rat :
+  ∃ x, (∀ (i : ℕ), Sums (productTerm (i + 3)) (x i)) ∧ LinearIndependent ℚ (family (AlgHom.id ℚ ℝ) x)
+'OAI.NumberTheory.Transcendence.MixedTate.Hoffman.algebraicIndependent_pi_oddZeta' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.Transcendence.MixedTate.Hoffman.hoffman_basis_rat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.Transcendence.MixedTate.Hoffman.hoffman_basis_alg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HarmonicReduction.EndToEnd.furdui' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HarmonicReduction.EndToEnd.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HarmonicReduction.EndToEnd.joint_alg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HarmonicReduction.EndToEnd.joint_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+All seven axiom reports passed.
+
+[4] leanchecker -v, pinned Lean and mathlib reused
+replaying EndToEnd
+replaying BasisBridge
+replaying ZetaBridge
+replaying TupleSum
+replaying Family
+replaying Extension
+replaying Hoffman
+replaying LowWeights
+replaying Euler
+replaying Convergence
+replaying Small
+replaying Classification
+replaying Weights
+replaying Obstruction
+replaying Series
+replaying Reduction
+replaying CheckedHoffman
+Checked 17 module(s).
+leanchecker exit code 0
+
+[5] Local files at the time of verification (SHA-256)
+5a6deee411c5033cd9ec5a3ac014dac5de504829189c01bef73a046431a56264  BasisBridge.lean
+0e14a0f42a4b0cca5ce762bbf718d24132f38737ef5276cc42d71e929ff8b41e  Classification.lean
+9d39e606794e60e372c17951b8a48ac232900b0a81efa9c6a211c004e0b72b53  Convergence.lean
+8a83fa6ad727e40fb8dbe78212564d2f59ece08aeb4b3b0dd3c755bfe904b4d6  EndToEnd.lean
+d6cc830d369dfcf00355b4d6d5463601089d4ee35d5d4780d89036c0bb07fa01  Euler.lean
+bc9e21bd628e763bbea102203e87c1a2308f05df8565af4f4b089970197c1fb0  Extension.lean
+ef7059dec0c2222c432dddbdaa7c2ee2c34789f3c2b3f3daffb2b90e3b86fd46  Family.lean
+729492f028a93d4db4dc5d51c7d85fef36f63698a079e80805f95c75387525a8  Hoffman.lean
+6ab3068d86f2947baa4a91dc825e14a9da2f67822d8b21899a26010af739e94e  LowWeights.lean
+60e8361013251da906792ade83cebf23f4e95e653ddb2f3c21b4bd3114ffb59e  Obstruction.lean
+e4f8ed62de9d263573751164149c3e75dd2693e37b7dac623d339f6556bfd517  Reduction.lean
+820255773651216113edd9a4ba27570ce0f68926d0595ee526c1d65349b3c66f  replay\Names.lean
+c93a1d23f9c8d1ee852140e71bde63e474834520d2aa3a8ce2a4a6d6eeab1ae0  replay\pack.py
+25fffe9c3ca07d40d1179ddcb03869f38e3ca6560ead1b0329f3aab035db72ec  replay\Replay.lean
+03a38979c07529002cdd0b3c02ac317fcd5e3ac4525104e377c0bc2c46c41d7d  Series.lean
+e8b1d3d0413ff30e327188cd96efa9fa3834a82fac8598d0527835e8fc6403e8  Small.lean
+5d97a09eb5ae38bc511aa00530af9e2504a51f93845366ca03a4b63baf06d27e  TupleSum.lean
+c375fafc1c1801a32ddcfde298f86d1b719ea4ef72116e8c11e368db2af4c025  Verify.ps1
+9f7a4f70986c78ea0f99658a97b2703f60611982b007e274ceda713380a3c3b1  Weights.lean
+dedfab5de8297dd28c98f132f186d803fc1d5a5e2ae839d20ede2b549d2e8276  ZetaBridge.lean
