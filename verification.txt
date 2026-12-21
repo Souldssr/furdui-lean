@@ -1,13 +1,10 @@
-Furdui–Sîntămărian · repository verification · 2026-12-21
+Furdui–Sîntămărian · public release verification · 2026-12-21
 Windows x86-64, Python 3.10.9, orjson 3.13.0, zstandard 0.25.0
 Driver: python -B -u verify.py (see README.md for arguments)
 New work directory. Only its absolute path is replaced by <work> in the output below.
 Existing Lean standard library, mathlib and package builds reused.
 Proof export: https://math.mit.edu/~drew/leopoldt/exports/HoffmanBasis.solution.ndjson.zst
 Source: https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean
-
-Archive note: the Verify.ps1 digest predates conversion to configurable paths.
-The Python driver does not call that script. Other inputs are unchanged.
 
 [1] verify.py output
 Verified compressed export SHA-256 8257933cc4453d016aa31f63b2f3fa315d661816133b6509e20cd6b8059f34e9
@@ -200,7 +197,7 @@ c93a1d23f9c8d1ee852140e71bde63e474834520d2aa3a8ce2a4a6d6eeab1ae0  lean/replay/pa
 e8b1d3d0413ff30e327188cd96efa9fa3834a82fac8598d0527835e8fc6403e8  lean/Small.lean
 3ba0c75eaed61a3722a72447be96c92355620fe6c768154f11a22a10426041f9  lean/Statements.lean
 5d97a09eb5ae38bc511aa00530af9e2504a51f93845366ca03a4b63baf06d27e  lean/TupleSum.lean
-c375fafc1c1801a32ddcfde298f86d1b719ea4ef72116e8c11e368db2af4c025  lean/Verify.ps1
+b2866cf60f28122eb424191936cac377c8e6e9447ca596f4efaf44a6da0919c5  lean/Verify.ps1
 9f7a4f70986c78ea0f99658a97b2703f60611982b007e274ceda713380a3c3b1  lean/Weights.lean
 dedfab5de8297dd28c98f132f186d803fc1d5a5e2ae839d20ede2b549d2e8276  lean/ZetaBridge.lean
 d5edba4e4b8faad9c1baeadb265716d20d03be4d1a2647dc5e35b0c0325bea7b  lean-toolchain

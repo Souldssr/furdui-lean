@@ -1,6 +1,6 @@
 # 连续调和数乘积猜想的 Lean 验证
 
-[完整仓库复验](../README.md#完整复验) · [数学说明与依赖范围](../Furdui-review.md) · [原始端到端核验记录](end-to-end.txt) · [原有条件证明记录](verification.txt)
+[完整仓库复验](../README.md#完整复验) · [English](../README.en.md) · [数学说明与依赖范围](../Furdui-review.md) · [PowerShell 复验记录](end-to-end.txt) · [原有条件证明记录](verification.txt)
 
 下列 PowerShell 命令复现原始的 17 模块验证。仓库另附 [Statements.lean](Statements.lean)，直接使用 mathlib 的调和数与黎曼 ζ 函数，并单独证明超越性。要连同它一起检查，请使用根目录的 [verify.py](../verify.py)，详见[完整记录](../verification.txt)。
 
@@ -8,21 +8,31 @@
 
 最终声明在 [EndToEnd.lean](EndToEnd.lean)。`furdui` 对每个正整数 $q$ 给出原猜想的分类，`outside` 对 $q\ge3$ 排除常数和所有单重 ζ 值的有理线性组合。`joint_alg` 与 `joint_rat` 分别给出代数数和有理数上的全族线性独立性。它们不再要求调用方提供 `OddValues` 或 `HoffmanInput`。
 
-### 重放已生成的上游模块和全部本地证明
+### 首次运行
 
-先设置 FURDUI_LEAN_BIN、FURDUI_MATHLIB 和 FURDUI_PROOF_EXPORT，再在项目根目录运行以下 PowerShell 命令。预期的最后一行是 `Checked 17 module(s).`，包括 16 个本地模块和合并的上游模块。
-
-```powershell
-& .\lean\Verify.ps1 -EndToEnd -Replay
-```
-
-### 从压缩的证明导出重建上游模块
+按照[依赖说明](../README.md#完整复验)准备好 Lean、已构建的 mathlib、压缩证明导出和 Python 环境。在项目根目录运行以下 PowerShell 命令。前三个变量如已在当前会话中设置，可以跳过对应的输入步骤。
 
 ```powershell
-& .\lean\Verify.ps1 -RebuildUpstream -Replay
+$env:FURDUI_LEAN_BIN = Read-Host 'Lean 4.34.1 bin directory'
+$env:FURDUI_MATHLIB = Read-Host 'Built mathlib checkout'
+$env:FURDUI_PROOF_EXPORT = Read-Host 'Compressed HoffmanBasis solution file'
+$upstream = Join-Path ([IO.Path]::GetTempPath()) ("hoffman-" + [guid]::NewGuid())
+& .\lean\Verify.ps1 -RebuildUpstream -Replay -Upstream $upstream
 ```
 
-两个命令均使用本机已有文件。第二个命令还需要 Python、`zstandard` 和 `orjson`。本次使用 Python 3.10.9、zstandard 0.25.0 和 orjson 3.13.0。可用 `-PythonTools` 传入包目录，或在当前 Python 环境中安装。用 `-ProofExport` 传入压缩证明导出文件，用 `-Upstream` 指定上游构建目录，默认使用系统临时目录下的 furdui-lean/openai。路径选项请使用绝对路径。
+预期最后一行是 `Checked 17 module(s).`，包括 16 个本地模块和合并的上游模块。此命令会生成 `CheckedHoffman.olean`。首次构建需要 Python、`zstandard` 和 `orjson`。本次使用 Python 3.10.9、zstandard 0.25.0 和 orjson 3.13.0。可在当前 Python 环境中安装，或用 `-PythonTools` 指定包目录。
+
+### 复用已经检查的上游模块
+
+保持上游目录不变，在同一 PowerShell 会话中运行
+
+```powershell
+& .\lean\Verify.ps1 -EndToEnd -Replay -Upstream $upstream
+```
+
+`-ProofExport` 可覆盖 `FURDUI_PROOF_EXPORT`。`-Upstream` 指定上游目录，省略时使用系统临时目录下的 `furdui-lean/openai`。路径选项请使用绝对路径。
+
+### 复验范围
 
 - 导出由 [Andrew Sutherland 在 MIT 发布](https://math.mit.edu/~drew/leopoldt/#HoffmanBasis)。使用 [HoffmanBasis.solution.ndjson.zst](https://math.mit.edu/~drew/leopoldt/exports/HoffmanBasis.solution.ndjson.zst)，只需 solution 文件。导出来源是 [OpenAI 证明入口](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/MixedTate/HoffmanBasis.lean)，提交 `0a7d702ba75db81ba09de7600adeefcd637588c1`，MIT 页面标注的导出工具为 lean4export v4.34.0，导出文件头的格式版本为 3.1.0。
 - 传输文件的 SHA-256 为 `8257933cc4453d016aa31f63b2f3fa315d661816133b6509e20cd6b8059f34e9`。MIT 公布的解压后 SHA-256 为 `236a8e5180c6fa38b38317886a1c978452aa1b8070dbc82e481d38b6dbb01ac6`。
@@ -46,7 +56,7 @@
 
 脚本将编译警告视作错误。默认把本地编译产物写入系统临时目录下的新目录，可用 `-Build` 指定另一个空目录。脚本结束后恢复本次修改的进程环境变量。
 
-已验证的工具是 [Lean 4.34.1](https://github.com/leanprover/lean4/releases/tag/v4.34.1) 和 [mathlib 的 d13f23b 版本](https://github.com/leanprover-community/mathlib4/tree/d13f23b723b8a846827a245b89c10fc7d3f11612)。脚本读取环境变量 FURDUI_LEAN_BIN 和 FURDUI_MATHLIB。可用 `-LeanBin`、`-Mathlib` 传入同一版本的其他安装位置。完整复验须有 mathlib 及所需依赖的已编译模块。脚本不联网安装工具或下载上游证明。
+已验证的工具是 [Lean 4.34.1](https://github.com/leanprover/lean4/releases/tag/v4.34.1) 和 [mathlib 的 d13f23b 版本](https://github.com/leanprover-community/mathlib4/tree/d13f23b723b8a846827a245b89c10fc7d3f11612)。脚本读取环境变量 `FURDUI_LEAN_BIN` 和 `FURDUI_MATHLIB`。可用 `-LeanBin`、`-Mathlib` 传入同一版本的其他安装位置。完整复验须有 mathlib 及所需依赖的已编译模块。脚本不联网安装工具或下载上游证明。
 
 ## 证明结构
 
