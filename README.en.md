@@ -1,8 +1,10 @@
-# Products of consecutive harmonic numbers in Lean 4
+# The Furdui–Sîntămărian series in Lean 4
 
 [中文](README.md) · **English** · [Theorem statements](lean/Statements.lean) · [Verification log](verification.txt) · [Sources and licenses](THIRD_PARTY.md)
 
-The rational representation conjectured by Furdui and Sîntămărian holds exactly when the product has **two or three factors**. With four or more factors, each series sum is transcendental. This repository contains the Lean proofs, a [mathematical argument in Chinese](Furdui-review.md) and the tools to replay the proofs.
+Divide each harmonic number $H_n$ by its index $n$. Multiply a fixed number of consecutive terms of this sequence, then sum over all starting indices. Furdui and Sîntămărian conjectured that for any product of at least two factors, the sum is a rational linear combination of specified zeta values. **The representation exists for two or three factors and fails for four or more.**
+
+This project formalizes a [finite-difference reduction](lean/Reduction.lean) in Lean 4 for the entire family. It applies [independence theorems proved by OpenAI](THIRD_PARTY.md#upstream-proof) to obtain the classification. The same argument shows that each sum with four or more factors is transcendental.
 
 > **AI 协作声明 · AI disclosure**
 >
@@ -18,21 +20,12 @@ $$
 S_q=\sum_{n=1}^{\infty}\prod_{i=0}^{q}\frac{H_{n+i}}{n+i}.
 $$
 
-There are $q+1$ factors. [Furdui and Sîntămărian](https://ssmr.ro/gazeta/gma/2023/gma1-2-2023-continut.pdf#page=38) conjectured that each sum is a rational linear combination of the ordinary zeta values from $\zeta(2)$ to $\zeta(q+2)$. The precise classification is
+There are $q+1$ factors. The [original conjecture](https://ssmr.ro/gazeta/gma/2023/gma1-2-2023-continut.pdf#page=38) allows ordinary zeta values from $\zeta(2)$ to $\zeta(q+2)$. The precise classification is
 
 $$
 S_q\in\mathrm{span}_{\mathbb{Q}}\lbrace\zeta(2),\ldots,\zeta(q+2)\rbrace
 \quad\Longleftrightarrow\quad q\in\lbrace 1,2\rbrace.
 $$
-
-The two [explicit evaluations](lean/Classification.lean#L31-L36) are
-
-$$
-S_1=\zeta(2)+2\zeta(3),\qquad
-S_2=-\frac{1}{2}\zeta(2)+\frac{5}{4}\zeta(3)+\frac{5}{8}\zeta(4).
-$$
-
-For $q=3$, [Chen and Nguyen](https://arxiv.org/abs/2507.19502) obtained a closed form and identified a potential counterexample. The argument here treats all $q\ge 3$ at once.
 
 **Joint linear independence.** The indexed family
 
@@ -40,7 +33,30 @@ $$
 1,\ \zeta(2),\ \zeta(3),\ \ldots,\ S_3,\ S_4,\ \ldots
 $$
 
-is linearly independent over $\overline{\mathbb{Q}}$. Every relation involves finitely many indices. In particular, if some $S_q$ with $q\ge 3$ were algebraic, it would be an algebraic multiple of the first entry, $1$.
+is linearly independent over $\overline{\mathbb{Q}}$. Every relation involves finitely many indices. In particular, each $S_q$ with $q\ge 3$ is transcendental, since an algebraic value would be an algebraic multiple of the first entry, $1$. Linear independence still allows nonlinear relations.
+
+## Prior work and the contribution of this project
+
+[Furdui and Sîntămărian](https://ssmr.ro/gazeta/gma/2023/gma1-2-2023-continut.pdf#page=35) gave the [evaluations for two and three factors](lean/Classification.lean#L31-L36) in their paper.
+
+$$
+S_1=\zeta(2)+2\zeta(3),\qquad
+S_2=-\frac{1}{2}\zeta(2)+\frac{5}{4}\zeta(3)+\frac{5}{8}\zeta(4).
+$$
+
+**Four factors already give a counterexample.** The closed form for $S_3$ in [Chen and Nguyen, Theorem 1](https://arxiv.org/pdf/2507.19502#page=7) contains the term $-\zeta(2)\zeta(3)/6$. Every other term has the required form. The authors identified this as a potential counterexample. The formulas for even zeta values and OpenAI's theorem on the algebraic independence of $\pi$ and the odd zeta values now rule out rewriting that product as the required rational linear combination.
+
+**A single reduction for all parameters.** The [finite-difference argument](lean/Reduction.lean) in this repository gives, for every $q\ge1$,
+
+$$
+q!\,S_q=\sum_{m=1}^{\infty}\frac{H_m}{m^{q+1}}+R_q.
+$$
+
+The Euler sum on the right has weight $q+2$. The remainder $R_q$ is a rational linear combination of $1$ and multiple zeta values of weight at most $q+1$. The weight of a multiple zeta value is the sum of its exponents. This step uses no independence theorem. In the [Lean proof](lean/Extension.lean#L12-L20), `reduction k` corresponds to $q=k+1$ here.
+
+**Where the upstream theorems enter.** [OpenAI's proof of the Hoffman basis theorem](THIRD_PARTY.md#upstream-proof) lets us [separate the weights](lean/BasisBridge.lean). For $q\ge3$, [Euler's identity](lean/Euler.lean) and the algebraic independence theorem above [rule out](lean/Obstruction.lean) any equality between the highest-weight term and an algebraic multiple of $\zeta(q+2)$.
+
+In a putative finite linear relation involving $S_3,S_4,\ldots$, take the largest $q$ for which $S_q$ has a nonzero coefficient. At weight $q+2$, all series with smaller indices drop out and the only possible ordinary zeta value is $\zeta(q+2)$. This would force precisely the equality just ruled out. See [the formal argument](lean/Family.lean) and the [mathematical proof in Chinese](Furdui-review.md).
 
 ## Read the formal statements
 
@@ -54,13 +70,7 @@ is linearly independent over $\overline{\mathbb{Q}}$. Every relation involves fi
 | [`outside_alg`](lean/Statements.lean#L92) | For $q\ge3$, no finite linear combination of $1$ and the values $\zeta(k)$ at integers $k\ge2$ with algebraic coefficients equals $S_q$. |
 | [`transcendental`](lean/Statements.lean#L104) | `Transcendental ℚ (S q)` holds for $q\ge3$. |
 
-### How the argument works
-
-[Finite differences](lean/Reduction.lean) reduce $q!\,S_q$ to the Euler sum $\sum_{m\ge1} H_m/m^{q+1}$ plus terms of weight at most $q+1$. The Euler sum has weight $q+2$. The [Hoffman basis](lean/BasisBridge.lean) separates this weight from all the lower ones.
-
-For $q\ge3$, [Euler's identity](lean/Euler.lean) and the algebraic independence of $\pi$ and the odd zeta values [rule out](lean/Obstruction.lean) any equality between the highest-weight term and an algebraic multiple of $\zeta(q+2)$. In any proposed finite relation involving the $S_q$, take the largest $q$ with a nonzero coefficient. Projecting to weight $q+2$ gives exactly that impossible multiple. [Family.lean](lean/Family.lean) formalizes this step.
-
-[EndToEnd.lean](lean/EndToEnd.lean) supplies the upstream results from the checked proof terms. The final theorems require no independence hypotheses from the caller.
+[EndToEnd.lean](lean/EndToEnd.lean) supplies the upstream results from the checked proof terms. The final theorems require no independence hypotheses from the caller. The Lean kernel checks the proofs of the formal statements. Establishing priority for the mathematical results requires a separate review of the literature.
 
 ## Reproduce the full check
 
