@@ -1,5 +1,11 @@
 # Furdui–Sîntămărian 猜想的复核
 
+> **AI 协作声明 · AI disclosure**
+>
+> 本项目的数学推导、Lean 形式化、复验脚本和文档主要由 AI 完成。仓库维护者发起了这项工作并决定将成果存档，不主张独立完成了数学证明。形式化证明由 Lean 内核检查。
+>
+> AI produced most of the mathematical derivations, Lean formalization, verification scripts, and documentation for this project. The repository maintainer initiated the work and chose to archive the results. The maintainer does not claim to have developed the mathematical proof independently. The Lean kernel checked the formal proofs.
+
 对 $q\ge1$，设 $H_0=0,\ H_n=\sum_{j=1}^{n}1/j$，并记
 
 $$
