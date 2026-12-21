@@ -72,6 +72,6 @@
 - `productTerm q n` 的起始指标是 0，对应原题的 $m=n+1$。乘积有 $q+1$ 个因子。`Sums` 指实数部分和的极限。
 - `Z i` 以实际级数定义，等于 $\zeta(i+2)$。`Target q` 要求极限存在且落在 $\zeta(2),\ldots,\zeta(q+2)$ 的有理线性包中。
 - `reduction q` 归约的是 $S_{q+1}$。在全族定理中，`Index.zeta i` 表示 $\zeta(i+2)$，`Index.product i` 表示 $S_{i+3}$，另有一个常数 1。
-- `furdui_iff` 和 `joint_rational` 的参数是 `OddValues`、`HoffmanInput` 两组数据。`joint_independence` 还给定域 $K,V$、实数嵌入 $e$ 和两条在 $K$ 上的独立性。在 `EndToEnd.joint_alg` 中取 $K=\overline{\mathbf Q}$、$V=\mathbf C$，对应 Lean 的 `algebraicClosure ℚ ℂ` 和 `ℂ`。
+- `furdui_iff` 和 `joint_rational` 的参数是 `OddValues`、`HoffmanInput` 两组数据。`joint_independence` 还给定域 $K,V$、实数嵌入 $e$ 和两条在 $K$ 上的独立性。在 `EndToEnd.joint_alg` 中取 $K=\overline{\mathbf Q}$、 $V=\mathbf C$，对应 Lean 的 `algebraicClosure ℚ ℂ` 和 `ℂ`。
 
 `#print axioms` 显示的 `propext`、`Classical.choice` 和 `Quot.sound` 是 Lean 的标准逻辑基础。参数中的数学假设请看 `#check` 打印的定理类型。`EndToEnd.lean` 的四个结论都已具体化。

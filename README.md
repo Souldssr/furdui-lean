@@ -15,8 +15,8 @@ $$
 [Furdui 与 Sîntămărian 在 2023 年提出的猜想](https://ssmr.ro/gazeta/gma/2023/gma1-2-2023-continut.pdf#page=38)要求每个 $S_q$ 都能写成下列有理线性组合。其成立范围为
 
 $$
-S_q\in\operatorname{span}_{\mathbb Q}\{\zeta(2),\ldots,\zeta(q+2)\}
-\quad\Longleftrightarrow\quad q\in\{1,2\}.
+S_q\in\mathrm{span}_{\mathbb{Q}}\lbrace\zeta(2),\ldots,\zeta(q+2)\rbrace
+\quad\Longleftrightarrow\quad q\in\lbrace 1,2\rbrace.
 $$
 
 更强地，数族 $1,\zeta(2),\zeta(3),\ldots,S_3,S_4,\ldots$ 在 $\overline{\mathbb Q}$ 上线性独立。这里的关系只涉及有限项。因此每个 $q\ge3$ 的 $S_q$ 都是超越数。否则 $S_q$ 本身就是常数 $1$ 的代数数倍。
