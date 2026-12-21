@@ -1,6 +1,8 @@
 # 连续调和数乘积猜想的 Lean 验证
 
-[数学说明与依赖范围](../Furdui-review.md) · [端到端核验记录](end-to-end.txt) · [原有条件证明记录](verification.txt)
+[完整仓库复验](../README.md#完整复验) · [数学说明与依赖范围](../Furdui-review.md) · [原始端到端核验记录](end-to-end.txt) · [原有条件证明记录](verification.txt)
+
+下列 PowerShell 命令复现原始的 17 模块验证。仓库另附 [Statements.lean](Statements.lean)，直接使用 mathlib 的调和数与黎曼 ζ 函数，并单独证明超越性。要连同它一起检查，请使用根目录的 [verify.py](../verify.py)，详见[完整记录](../verification.txt)。
 
 ## 上游证明与本地复验
 
@@ -63,6 +65,7 @@
 | [ZetaBridge](ZetaBridge.lean) | 对齐两种单重 ζ 值定义，用 mathlib 的偶数点公式及正性构造 `OddValues`。 |
 | [BasisBridge](BasisBridge.lean) | 将复数中的有理线性包转回实数并构造 `HoffmanInput`。 |
 | [EndToEnd](EndToEnd.lean) | 从三个实际的上游定理导出四条不再需要独立性参数的定理。 |
+| [Statements](Statements.lean) | 用显式有理系数重述分类，验证级数的和与联合线性独立性，证明代数系数下的排除结论和超越性。 |
 
 ## 怎样核对定理与原题
 

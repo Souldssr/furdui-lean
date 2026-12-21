@@ -193,6 +193,12 @@ $$
 
 这里的存在量词来自收敛性。每个 $x_i$ 都由给定级数的部分和极限唯一确定。联合独立性的形式陈述使用带标签的指标，常数、单重 ζ 值和调和数乘积各有自己的标签，因而不会因预先去重而漏掉潜在的线性关系。
 
+### 用标准函数直接陈述结果
+
+[Statements.lean](lean/Statements.lean) 把 $S_q$ 定义为含 mathlib 调和数 `harmonic` 的无穷和。`hasSum` 利用各项非负，把部分和收敛转为 `HasSum`。`classification` 将线性包展开成 $q+1$ 个有理系数的有限和，所用的 ζ 值取自 `riemannZeta`。在正整数点 $k\ge2$，这些值的虚部为零，见 [ZetaBridge.zeta_eq](lean/ZetaBridge.lean)。
+
+`joint` 把上面的 $x_i$ 换成 $S_{i+3}$。`outside_alg` 从线性独立性推出 $S_q$ 不属于常数项和全部单重 ζ 值的代数数线性包。若 $q\ge3$ 且 $S_q$ 为代数数，则在复数域中 $S_q=S_q\cdot 1$ 已经给出了这样的表示。因此 $S_q$ 超越。这一步对应 `transcendental`。这五条定理的公理报告见[仓库复验记录](verification.txt)。
+
 ### 上游如何接入
 
 [OpenAI 定理入口](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/MixedTate/HoffmanBasis.lean)中的三条定理通过 [MIT 存档的 Lean 证明导出](https://math.mit.edu/~drew/leopoldt/#HoffmanBasis)接入。导出的哈希校验通过后，Lean 4.34.1 的内核对本机 mathlib 之外的 20,661 个声明逐条检查。合并时对新增的私有名称及其引用统一加前缀，保留公开定理名称。
