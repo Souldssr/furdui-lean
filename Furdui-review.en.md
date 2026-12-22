@@ -51,7 +51,7 @@ We use the increasing-index convention for multiple zeta values. For positive ex
 
 $$
 \zeta(s_1,\ldots,s_t)
-=\sum_{1\le m_1<\cdots<m_t}
+=\sum_{1\le m_1\lt\cdots\lt m_t}
 \frac{1}{m_1^{s_1}\cdots m_t^{s_t}}.
 $$
 
