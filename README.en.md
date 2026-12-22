@@ -1,6 +1,6 @@
 # A Lean 4 Formalization of the Furdui–Sîntămărian Conjecture and Its Exact Range of Validity
 
-[中文](README.md) · **English** · [Theorem statements](lean/Statements.lean) · [Verification log](verification.txt) · [Sources and licenses](THIRD_PARTY.md)
+[中文](README.md) · **English** · [Full proof](Furdui-review.en.md) · [中文证明](Furdui-review.md) · [Theorem statements](lean/Statements.lean) · [Verification log](verification.txt) · [Sources and licenses](THIRD_PARTY.md)
 
 Divide each harmonic number $H_n$ by its index $n$. Multiply a fixed number of consecutive terms of this sequence, then sum over all starting indices. Furdui and Sîntămărian conjectured that for any product of at least two factors, the sum is a rational linear combination of specified zeta values. **The representation exists for two or three factors and fails for four or more.**
 
@@ -49,14 +49,14 @@ $$
 **A single reduction for all parameters.** The [finite-difference argument](lean/Reduction.lean) in this repository gives, for every $q\ge1$,
 
 $$
-q!\,S_q=\sum_{m=1}^{\infty}\frac{H_m}{m^{q+1}}+R_q.
+q!\cdot S_q=\sum_{m=1}^{\infty}\frac{H_m}{m^{q+1}}+R_q.
 $$
 
 The Euler sum on the right has weight $q+2$. The remainder $R_q$ is a rational linear combination of $1$ and multiple zeta values of weight at most $q+1$. The weight of a multiple zeta value is the sum of its exponents. This step uses no independence theorem. In the [Lean proof](lean/Extension.lean#L12-L20), `reduction k` corresponds to $q=k+1$ here.
 
 **Where the upstream theorems enter.** [OpenAI's proof of the Hoffman basis theorem](THIRD_PARTY.md#upstream-proof) lets us [separate the weights](lean/BasisBridge.lean). For $q\ge3$, [Euler's identity](lean/Euler.lean) and the algebraic independence theorem above [rule out](lean/Obstruction.lean) any equality between the highest-weight term and an algebraic multiple of $\zeta(q+2)$.
 
-In a putative finite linear relation involving $S_3,S_4,\ldots$, take the largest $q$ for which $S_q$ has a nonzero coefficient. At weight $q+2$, all series with smaller indices drop out and the only possible ordinary zeta value is $\zeta(q+2)$. This would force precisely the equality just ruled out. See [the formal argument](lean/Family.lean) and the [mathematical proof in Chinese](Furdui-review.md).
+In a putative finite linear relation involving $S_3,S_4,\ldots$, take the largest $q$ for which $S_q$ has a nonzero coefficient. At weight $q+2$, all series with smaller indices drop out and the only possible ordinary zeta value is $\zeta(q+2)$. This would force precisely the equality just ruled out. See [the formal argument](lean/Family.lean) and the full mathematical proof in [English](Furdui-review.en.md) or [Chinese](Furdui-review.md).
 
 ## Read the formal statements
 

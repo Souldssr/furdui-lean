@@ -1,6 +1,6 @@
 # Furdui–Sîntămărian 猜想的成立范围与 Lean 4 形式化
 
-**中文** · [English](README.en.md) · [原题与证明](Furdui-review.md) · [定理陈述](lean/Statements.lean) · [复验记录](verification.txt) · [第三方来源](THIRD_PARTY.md)
+**中文** · [English](README.en.md) · [中文证明](Furdui-review.md) · [English proof](Furdui-review.en.md) · [定理陈述](lean/Statements.lean) · [复验记录](verification.txt) · [第三方来源](THIRD_PARTY.md)
 
 把数列 $H_n/n$ 中连续的若干项相乘，再对起始下标 $n$ 求和。Furdui 与 Sîntămărian 猜想，只要乘积至少有两个因子，结果就能写成指定的 ζ 值的有理线性组合。**两个或三个因子时成立，四个及以上时均不成立。**
 
@@ -43,7 +43,7 @@ $$
 **如何同时处理所有参数？** 本项目用[有限差分](lean/Reduction.lean)证明，对每个 $q\ge1$ 都有
 
 $$
-q!\,S_q=\sum_{m=1}^{\infty}\frac{H_m}{m^{q+1}}+R_q.
+q!\cdot S_q=\sum_{m=1}^{\infty}\frac{H_m}{m^{q+1}}+R_q.
 $$
 
 等号右边第一项是权重 $q+2$ 的 Euler 和。余项 $R_q$ 是常数 $1$ 和权重至多为 $q+1$ 的多重 ζ 值的有理线性组合。这里的权重是多重 ζ 值各个指数之和。这一步无需使用独立性定理。在 [Lean 证明](lean/Extension.lean#L12-L20)中，`reduction k` 对应这里的 $q=k+1$。

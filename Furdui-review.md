@@ -1,5 +1,7 @@
 # Furdui–Sîntămărian 猜想的复核
 
+**中文证明** · [English proof](Furdui-review.en.md) · [项目首页](README.md) · [定理陈述](lean/Statements.lean) · [复验记录](verification.txt) · [参考文献](THIRD_PARTY.md#mathematical-references)
+
 > **AI 协作声明 · AI disclosure**
 >
 > 本项目的数学推导、Lean 形式化、复验脚本和文档主要由 AI 完成。仓库维护者发起了这项工作并决定将成果存档，不主张独立完成了数学证明。形式化证明由 Lean 内核检查。
