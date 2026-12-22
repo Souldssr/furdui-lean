@@ -1,4 +1,4 @@
-# 连续调和数乘积级数的 Lean 4 证明
+# Furdui–Sîntămărian 猜想的成立范围与 Lean 4 形式化
 
 **中文** · [English](README.en.md) · [原题与证明](Furdui-review.md) · [定理陈述](lean/Statements.lean) · [复验记录](verification.txt) · [第三方来源](THIRD_PARTY.md)
 

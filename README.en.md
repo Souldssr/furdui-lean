@@ -1,4 +1,4 @@
-# The Furdui–Sîntămărian series in Lean 4
+# A Lean 4 Formalization of the Furdui–Sîntămărian Conjecture and Its Exact Range of Validity
 
 [中文](README.md) · **English** · [Theorem statements](lean/Statements.lean) · [Verification log](verification.txt) · [Sources and licenses](THIRD_PARTY.md)
 
